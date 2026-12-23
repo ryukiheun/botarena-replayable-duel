@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">BA</span><div>
+    <h1>BotArena</h1>
+    <p>Sealed-bid delivery duels for autonomous bots — deterministic, replayable, comparable.</p>
+  </div></div>
+  <nav class="tabs" id="tabs">
+    <button data-view="arena" class="active">Arena · live duel</button>
+    <button data-view="replay">Replay</button>
+    <button data-view="leaderboard">Leaderboard</button>
+    <button data-view="compare">Version comparison</button>
+    <button data-view="developer">Developer</button>
+  </nav>
+</header>
+
+<section class="rules-strip">
+  <strong>Rules:</strong> 30 orders · size 1–5 units · ceiling 8–28 pts · each bot starts each playing with
+  <strong>24 capacity</strong> · cost <strong>3 pts/unit</strong> · hidden integer bid or pass ·
+  valid only if <strong>cost &lt; bid ≤ ceiling</strong> and capacity suffices · lowest valid bid wins and earns
+  <strong>bid − cost</strong> · equal bids → <strong>Seat A</strong> (fixed priority) · no valid bid → nobody ·
+  same sequence played <strong>twice, seats swapped</strong> · higher total wins, equal totals draw.
+</section>
+
+<main id="view-arena" class="view"></main>
+<main id="view-replay" class="view hidden"></main>
+<main id="view-leaderboard" class="view hidden"></main>
+<main id="view-compare" class="view hidden"></main>
+<main id="view-developer" class="view hidden"></main>
+
+<footer>BotArena runs fully offline from these static files. Same seed + same bots = same duel log, bit for bit.</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
